@@ -128,7 +128,33 @@ Meta опускает `actions`, если действий не было. Поэ
 | Опрос | С растущей паузой, например 10, 30, 60 с. Не в плотном цикле |
 | Страницы | Идти по `paging` до конца; остановились раньше, отчёт неполный |
 | Окна | `action_attribution_windows=["1d_view","7d_click"]`, чтобы получить их раздельно |
-| Лимиты | Смотреть `x-fb-ads-insights-throttle` и `x-ad-account-usage`; выше 75% остановиться (порог системы) |
+| Лимиты | Раздел «Лимиты» ниже; от 75% остановиться (порог системы) |
+
+### Лимиты
+
+Проверено по документации Meta 19.12.2026. Лимит считается на рекламный аккаунт, поэтому агенты и Ads Manager-инструменты того же приложения делят его между собой.
+
+| Заголовок | Что смотреть |
+|---|---|
+| `x-business-use-case-usage` | `call_count`, `total_cputime`, `total_time` в процентах; `estimated_time_to_regain_access` в минутах; `type`: `ads_management`, `ads_insights` |
+| `x-ad-account-usage` | `acc_id_util_pct`; `reset_time_duration` в секундах; `ads_api_access_tier` |
+| `x-fb-ads-insights-throttle` | `app_id_util_pct`, `acc_id_util_pct` |
+
+| Код (подкод) | Что значит | Что делать |
+|---|---|---|
+| 4 (1504022, 1504039) | Лимит приложения | Стоп, ждать |
+| 17, 80000, 80003, 80004 (2446079) | Лимит пользователя или аккаунта: отчёты, аудитории, управление | Стоп, ждать время из заголовка |
+| 613 (1487742) | Слишком много вызовов с аккаунта | Стоп, ждать |
+| 613 (1487632) | Бюджет группы менялся больше 4 раз за час | Заблокировано на час |
+| 613 (4841018) | Один объект правят слишком часто | Пауза не меньше 30 секунд, дальше растёт |
+| 613 (5044001) | Больше 100 записей в секунду | Писать по одной |
+| 17 (1885172) | Лимит расходов аккаунта меняли больше 10 раз за день | До завтра |
+| 100 (1487534) | Не лимит: отчёт слишком большой | Меньше период или поля, либо async |
+| 190 | Не лимит: ключ недействителен | Человеку: новый ключ |
+
+Очки: чтение 1, запись 3. Уровень `development_access`: потолок 60, блокировка 300 секунд. Полный доступ: 9000 и 60 секунд.
+В час на базовом уровне: управление 300 + 40 × активных объявлений; отчёты 600 + 400 × активных объявлений. Пример: при 50 активных объявлениях это 2300 и 20600.
+Несколько ID в одном запросе считаются как несколько вызовов. Про вложенные запросы `/batch` документация прямо не говорит: считай каждый отдельным.
 
 ### Пустые breakdowns
 
@@ -155,6 +181,8 @@ Meta опускает `actions`, если действий не было. Поэ
 
 - [Журнал Marketing API v26.0](https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version26.0)
 - [Insights: рекомендации и async](https://developers.facebook.com/docs/marketing-api/insights/best-practices)
+- [Лимиты Marketing API](https://developers.facebook.com/docs/marketing-api/overview/rate-limiting/)
+- [Лимиты Graph API, заголовки](https://developers.facebook.com/docs/graph-api/overview/rate-limiting/)
 - [Insights: breakdowns](https://developers.facebook.com/docs/marketing-api/insights/breakdowns)
 - [Справочник адсета, `execution_options`](https://developers.facebook.com/docs/marketing-api/reference/ad-campaign)
 - [Включение breakdowns, вторичный источник](https://elevarus.com/meta-ads-breakdown-deprecation-silent-reporting-break/)
