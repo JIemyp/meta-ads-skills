@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+runs/
+*.json
+!.claude-plugin/plugin.json
+*.csv
+.env*

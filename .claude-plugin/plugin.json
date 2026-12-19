@@ -1,0 +1,15 @@
+{
+  "name": "meta-ads-skills",
+  "version": "1.0.0",
+  "description": "Multi-agent Meta Ads media buying: deterministic scripts, read-only audit, structure and budget, creative concepts, placement-aware ad copy, owner-approved change plans.",
+  "author": { "name": "Adapted from three MIT projects, see THIRD_PARTY_NOTICES.md" },
+  "license": "MIT",
+  "skills": [
+    "./skills/meta-ads-rules",
+    "./skills/meta-lead-orchestrator",
+    "./skills/meta-data-auditor",
+    "./skills/meta-structure-budget",
+    "./skills/meta-creative-loop",
+    "./skills/meta-ad-copy"
+  ]
+}
